@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <embeddable name="Locadora\Compartilhado\Dominio\Periodo">
+    <field name="inicio" type="datetimetz_immutable"/>
+    <field name="fim" type="datetimetz_immutable"/>
+  </embeddable>
+</doctrine-mapping>

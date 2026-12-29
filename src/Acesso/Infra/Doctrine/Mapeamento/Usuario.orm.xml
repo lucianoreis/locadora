@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Acesso\Dominio\Usuario" table="usuario">
+    <id name="id" type="guid"/>
+    <field name="nome" length="120"/>
+    <field name="email" length="180" unique="true"/>
+    <field name="senhaHash" length="255"/>
+    <field name="perfil" length="20" enum-type="Locadora\Acesso\Dominio\Perfil"/>
+    <field name="clienteId" type="guid" nullable="true" unique="true"/>
+    <field name="ativo" type="boolean"/>
+    <field name="falhasDeLogin" type="integer"/>
+    <field name="bloqueadoAte" type="datetimetz_immutable" nullable="true"/>
+  </entity>
+</doctrine-mapping>

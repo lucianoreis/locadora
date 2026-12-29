@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Locacao\Dominio\ItemDaFatura" table="locacao_item">
+    <id name="id" type="integer">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="tipo" length="20" enum-type="Locadora\Locacao\Dominio\TipoItem"/>
+    <field name="descricao" length="255"/>
+    <field name="quantidade" type="integer"/>
+    <embedded name="valorUnitario" class="Locadora\Compartilhado\Dominio\Dinheiro" column-prefix="valor_unitario_"/>
+    <many-to-one field="locacao" target-entity="Locadora\Locacao\Dominio\Locacao" inversed-by="itens">
+      <join-column nullable="false" on-delete="CASCADE"/>
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

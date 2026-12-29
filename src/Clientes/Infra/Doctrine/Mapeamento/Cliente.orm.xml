@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Clientes\Dominio\Cliente" table="cliente">
+    <id name="id" type="guid"/>
+    <field name="nome" length="120"/>
+    <embedded name="cpf" class="Locadora\Clientes\Dominio\Cpf" use-column-prefix="false"/>
+    <field name="email" length="180" unique="true"/>
+    <field name="telefone" length="20"/>
+    <field name="nascimento" type="date_immutable"/>
+    <embedded name="cnh" class="Locadora\Clientes\Dominio\Cnh" column-prefix="cnh_"/>
+    <field name="motivoBloqueio" length="255" nullable="true"/>
+    <field name="cadastradoEm" type="datetimetz_immutable"/>
+  </entity>
+</doctrine-mapping>

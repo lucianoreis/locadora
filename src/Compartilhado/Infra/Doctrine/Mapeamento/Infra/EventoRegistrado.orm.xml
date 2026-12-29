@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Compartilhado\Infra\Doctrine\EventoRegistrado" table="evento_dominio" read-only="true">
+    <indexes>
+      <index name="idx_evento_agregado" columns="agregado_id"/>
+    </indexes>
+    <id name="id" type="integer">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="agregadoId" type="guid"/>
+    <field name="tipo" length="60"/>
+    <field name="descricao" length="255"/>
+    <field name="dados" type="json"/>
+    <field name="ocorridoEm" type="datetimetz_immutable"/>
+    <field name="autor" length="180" nullable="true"/>
+  </entity>
+</doctrine-mapping>

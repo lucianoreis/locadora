@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Frota\Dominio\Veiculo" table="veiculo">
+    <indexes>
+      <index name="idx_veiculo_categoria_status" columns="categoria_id,status"/>
+    </indexes>
+    <id name="id" type="guid"/>
+    <embedded name="placa" class="Locadora\Frota\Dominio\Placa" use-column-prefix="false"/>
+    <field name="marca" length="40"/>
+    <field name="modelo" length="80"/>
+    <field name="ano" type="integer"/>
+    <field name="cor" length="30"/>
+    <field name="categoriaId" type="guid"/>
+    <field name="quilometragem" type="integer"/>
+    <field name="status" length="20" enum-type="Locadora\Frota\Dominio\StatusVeiculo"/>
+  </entity>
+</doctrine-mapping>

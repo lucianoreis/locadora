@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Locacao\Dominio\Adicional" table="adicional">
+    <id name="id" type="guid"/>
+    <field name="codigo" length="30" unique="true"/>
+    <field name="nome" length="80"/>
+    <embedded name="valorDiaria" class="Locadora\Compartilhado\Dominio\Dinheiro" column-prefix="valor_diaria_"/>
+    <field name="ativo" type="boolean"/>
+  </entity>
+</doctrine-mapping>

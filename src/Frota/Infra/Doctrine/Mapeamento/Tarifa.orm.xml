@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <embeddable name="Locadora\Frota\Dominio\Tarifa">
+    <embedded name="diaria" class="Locadora\Compartilhado\Dominio\Dinheiro" column-prefix="diaria_"/>
+    <embedded name="caucao" class="Locadora\Compartilhado\Dominio\Dinheiro" column-prefix="caucao_"/>
+    <field name="kmLivrePorDia" type="integer" nullable="true"/>
+    <embedded name="valorKmExcedente" class="Locadora\Compartilhado\Dominio\Dinheiro" column-prefix="km_excedente_"/>
+  </embeddable>
+</doctrine-mapping>

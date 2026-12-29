@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Locacao\Dominio\Pagamento" table="locacao_pagamento">
+    <id name="id" type="integer">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="forma" length="20" enum-type="Locadora\Locacao\Dominio\FormaDePagamento"/>
+    <embedded name="valor" class="Locadora\Compartilhado\Dominio\Dinheiro" column-prefix="valor_"/>
+    <field name="registradoEm" type="datetimetz_immutable"/>
+    <many-to-one field="locacao" target-entity="Locadora\Locacao\Dominio\Locacao" inversed-by="pagamentos">
+      <join-column nullable="false" on-delete="CASCADE"/>
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

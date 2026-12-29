@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Locacao\Dominio\Vistoria" table="locacao_vistoria">
+    <unique-constraints>
+      <unique-constraint name="uniq_vistoria_tipo" columns="locacao_id,tipo"/>
+    </unique-constraints>
+    <id name="id" type="integer">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="tipo" length="20" enum-type="Locadora\Locacao\Dominio\TipoVistoria"/>
+    <field name="quilometragem" type="integer"/>
+    <field name="combustivel" type="smallint"/>
+    <field name="observacoes" type="text"/>
+    <field name="realizadaEm" type="datetimetz_immutable"/>
+    <many-to-one field="locacao" target-entity="Locadora\Locacao\Dominio\Locacao" inversed-by="vistorias">
+      <join-column nullable="false" on-delete="CASCADE"/>
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

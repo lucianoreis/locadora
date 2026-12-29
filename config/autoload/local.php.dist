@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+// Copie para local.php, que fica fora do repositório.
+return [
+    'debug' => true,
+    'doctrine' => ['connection' => ['orm_default' => ['params' => [
+        'host' => 'localhost',
+        'port' => 5432,
+        'dbname' => 'locadora',
+        'user' => '',
+        'password' => '',
+    ]]]],
+];

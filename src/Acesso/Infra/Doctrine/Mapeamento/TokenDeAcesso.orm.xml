@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Acesso\Dominio\TokenDeAcesso" table="token_de_acesso">
+    <id name="id" type="guid"/>
+    <field name="hash" length="64" unique="true"/>
+    <field name="usuarioId" type="guid"/>
+    <field name="criadoEm" type="datetimetz_immutable"/>
+    <field name="expiraEm" type="datetimetz_immutable"/>
+  </entity>
+</doctrine-mapping>

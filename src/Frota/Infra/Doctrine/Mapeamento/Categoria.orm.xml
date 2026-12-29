@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+  <entity name="Locadora\Frota\Dominio\Categoria" table="categoria">
+    <id name="id" type="guid"/>
+    <field name="codigo" length="10" unique="true"/>
+    <field name="nome" length="80"/>
+    <field name="descricao" length="255"/>
+    <field name="ativa" type="boolean"/>
+    <embedded name="tarifa" class="Locadora\Frota\Dominio\Tarifa" use-column-prefix="false"/>
+  </entity>
+</doctrine-mapping>
