@@ -3,5 +3,6 @@
   <php><ini name="date.timezone" value="America/Cuiaba"/></php>
   <testsuites>
     <testsuite name="dominio"><directory>tests/Dominio</directory></testsuite>
+    <testsuite name="api"><directory>tests/Api</directory></testsuite>
   </testsuites>
 </phpunit>

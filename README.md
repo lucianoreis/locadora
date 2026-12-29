@@ -439,6 +439,8 @@ locadora/
 │       │       └── PoliticaDeCobrancaFactory.php
 │       └── ConfigProvider.php
 ├── tests/
+│   ├── Api/
+│   │   └── FiltroTest.php
 │   └── Dominio/
 │       ├── ClienteTest.php
 │       ├── LocacaoTest.php

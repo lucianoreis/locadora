@@ -117,14 +117,12 @@ abstract class Filtro extends InputFilter
     /** @param callable(mixed): bool $valida */
     private function regra(string $campo, bool $obrigatorio, callable $valida, string $mensagem): void
     {
-        $validadores = [['name' => Callback::class, 'options' => ['callback' => $valida, 'message' => $mensagem]]];
-        if ($obrigatorio) {
-            array_unshift($validadores, [
-                'name' => NotEmpty::class,
-                'break_chain_on_failure' => true,
-                'options' => ['type' => NotEmpty::NULL | NotEmpty::STRING | NotEmpty::SPACE, 'message' => 'Campo obrigatório.'],
-            ]);
-        }
+        // Declarado sempre: sem ele, o Laminas usa o próprio NotEmpty, que recusa false.
+        $vazios = $obrigatorio ? NotEmpty::NULL | NotEmpty::STRING | NotEmpty::SPACE : NotEmpty::NULL;
+        $validadores = [
+            ['name' => NotEmpty::class, 'break_chain_on_failure' => true, 'options' => ['type' => $vazios, 'message' => 'Campo obrigatório.']],
+            ['name' => Callback::class, 'options' => ['callback' => $valida, 'message' => $mensagem]],
+        ];
         $this->add(['name' => $campo, 'required' => $obrigatorio, 'validators' => $validadores]);
     }
 
